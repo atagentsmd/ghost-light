@@ -1,0 +1,56 @@
+Span b2dde9c2c88653a7
+━━━━━━━━━━━━━━━━━━━━━
+
+╭──────────────────────────────────────────┬─────────────────────────────────────────────────────────────────╮
+│ Span ID                                  │ b2dde9c2c88653a7                                                │
+│ Trace ID                                 │ c6d308512f3b40feaadb9ff1769558bd                                │
+│ Parent                                   │ 915e3478f11f4e99                                                │
+│ Op                                       │ gen_ai.chat                                                     │
+│ Description                              │ chat gpt-6.3-astra                                              │
+│ Duration                                 │ 5.52s                                                           │
+│ Project                                  │ sentry-challenge                                                │
+│ Started                                  │ 2026-12-26 19:49:12                                             │
+│ Children                                 │ 0                                                               │
+│ gen_ai.cost.total_tokens                 │ 0.013048                                                        │
+│ gen_ai.usage.total_tokens                │ 975                                                             │
+│ gen_ai.usage.cache_creation.input_tokens │ 0                                                               │
+│ gen_ai.usage.cache_read.input_tokens     │ 0                                                               │
+│ gen_ai.usage.input_tokens                │ 811                                                             │
+│ gen_ai.usage.output_tokens               │ 164                                                             │
+│ gen_ai.usage.reasoning.output_tokens     │ 90                                                              │
+│ gen_ai.agent.name                        │ Ghost Light                                                     │
+│ gen_ai.conversation.id                   │ b85492ee0a9846308a311592734d6b2f                                │
+│ gen_ai.input.messages                    │ [{"role":"user","parts":[{"type":"text","content":"Which is the │
+│                                          │  widest usable follow spot for this scene?"}]},{"role":"assista │
+│                                          │ nt","parts":[{"type":"tool_call","name":"blocking","id":"call_f │
+│                                          │ c2f452d60364a41b40596235913cb70","arguments":{}}]},{"role":"too │
+│                                          │ l","parts":[{"type":"tool_call_response","name":"blocking","id" │
+│                                          │ :"call_fc2f452d60364a41b40596235913cb70","content":"{\"tracks\" │
+│                                          │ :[[[0,4164,1095],[500,3808,580],[1000,3451,360],[1500,3095,1105 │
+│                                          │ ],[2000,2739,1115],[2500,2382,945],[3000,2026,1050],[3500,1670, │
+│                                          │ 910],[4000,1313,500]],[[0,4893,-1130],[500,4838,-450],[1000,478 │
+│                                          │ 4,-775],[1500,4729,-1075],[2000,4675,-840],[2500,4620,-790],[30 │
+│                                          │ 00,4566,-1155],[3500,4511,-425],[4000,4457,-535]]],\"rack\":{\" │
+│                                          │ A\":{\"radius\":840,\"start\":-60,\"end\":-115},\"B\":{\"radius │
+│                                          │ \":640,\"start\":255,\"end\":170},\"C\":{\"radius\":440,\"start │
+│                                          │ \":-255,\"end\":-260}},\"units\":\"mm\",\"path\":\"Soloist at   │
+│                                          │ (2*t,0) for t in ms. Beam tracks x. Its y moves linearly from   │
+│                                          │ start to end. Two hidden actors follow linear segments          │
+│                                          │ [time_ms,x,y]. Clearances refer to the closer                   │
+│                                          │ actor.\"}"}]},{"role":"assistant","parts":[{"type":"tool_call", │
+│                                          │ "name":"rehearse","id":"call_a66092ef7b314ca382ebfd455bf958c7", │
+│                                          │ "arguments":{"cue":"all","lo":1500,"hi":2500,"frames":11}}]},{" │
+│                                          │ role":"tool","parts":[{"type":"tool_call_response","name":"rehe │
+│                                          │ arse","id":"call_a66092ef7b314ca382ebfd455bf958c7","content":"{ │
+│                                          │ \"ms\":[1500,1600,1700,1800,1900,2000,2100,2200,2300,2400,2500] │
+│                                          │ ,\"clearance_mm\":{\"A\":[349.4249,361.9848,433.5482,546.9957,3 │
+│                                          │ 54.1702,170.8814,34.3925,-67.6374,-120.3983,-113.0818,-47.3499] │
+│                                          │ ,\"B\":[246.9772,263.3507,356.2376,507.2005,696.7055,610.3525,4 │
+│                                          │ 99.1559,418.9179,376.9926,378.1243,422.1751],\"C\":[925.1844,93 │
+│                                          │ 5.3336,997.5202,848.6125,646.7701,451.5892,296.8237,176.5501,11 │
+│                                          │ 3.7202,127.7367,213.675]}}"}]}]                                 │
+│ ...                                      │ 21 more (use --json)                                            │
+╰──────────────────────────────────────────┴─────────────────────────────────────────────────────────────────╯─── Ancestors ───
+
+gen_ai.invoke_agent — invoke_agent Ghost Light (915e3478f11f4e99)
+

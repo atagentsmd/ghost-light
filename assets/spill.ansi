@@ -1,0 +1,21 @@
+Trace 10a4179eb31241fc88e73f7e2af437cf
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╭───────────┬────────────────────────────────────────────────╮
+│ Root      │ [gen_ai.invoke_agent] invoke_agent Ghost Light │
+│ Duration  │ 6.01s                                          │
+│ Spans     │ 4                                              │
+│ Projects  │ sentry-challenge                               │
+│ Started   │ 2026-12-26 20:05:49                            │
+│ Replay ID │ none                                           │
+╰───────────┴────────────────────────────────────────────────╯
+
+─── Span Tree ───
+
+Trace — 10a4179eb31241fc88e73f7e2af437cf
+└─ gen_ai.invoke_agent — invoke_agent Ghost Light  (6s)  95fd5d65c6ec074f
+   ├─ gen_ai.chat — chat gpt-6.2-sol  (715ms)  bab110548359841c
+   ├─ gen_ai.execute_tool — execute_tool blocking  (1ms)  bd8814fee689c697
+   └─ gen_ai.chat — chat gpt-6.2-sol  (5.2s)  a485955b68a9584f
+
+Filtered to project 'sentry-challenge'. Full trace: sentry trace view agentsmd/10a4179eb31241fc88e73f7e2af437cf

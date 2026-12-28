@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "body": [
+    {
+      "conversationId": "d33b0223f4954b2a826b06f878955d00",
+      "timeSpan": 12000,
+      "generationDuration": 15756.65617,
+      "lastOutput": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"name\":\"rehearse\",\"id\":\"call_c67f56eabd9342ab8413eee7fe7371a8\",\"arguments\":{\"cue\":\"all\",\"lo\":0,\"hi\":4000,\"frames\":41}}]}]",
+      "totalTokens": 5277,
+      "traceIds": [
+        "5a7a53d6dee3416fa73337a54762f91f"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+/* The two sides of a recorded chat. Long IDs and response strings
+   remain selectable in the underlying source panel. */
+#chatHistory .ch-lead {
+  max-width: 62ch;
+  margin: 12px 0 16px;
+}
+#chatHistory .ch-switch {
+  max-width: 100%;
+}
+#chatHistory .ch-switch button {
+  min-height: 43px;
+}
+.ch-panel {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid #42394a;
+  background:
+    radial-gradient(ellipse at 4% 25%, #55362046, transparent 58%),
+    radial-gradient(ellipse at 93% 78%, #693f7730, transparent 50%), #17161e;
+  border-radius: 24px;
+}
+.ch-panel > div {
+  padding: clamp(20px, 2vw, 28px) clamp(21px, 3.2vw, 44px);
+  min-width: 0;
+}
+.ch-input,
+.ch-output {
+  display: flex;
+  flex-direction: column;
+}
+.ch-input {
+  border-right: 1px solid #48404d;
+}
+.ch-panel .ch-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font:
+    14px/1.4 Plex,
+    monospace;
+  color: var(--amber);
+  overflow-wrap: anywhere;
+  margin-bottom: 20px;
+}
+.ch-label span {
+  color: #c2bdc9;
+  font: 500 14px/1.4 DM, sans-serif;
+}
+.ch-output .ch-label {
+  color: var(--orchid);
+}
+#chatSamples {
+  margin-block: auto;
+  display: grid;
+  row-gap: 17px;
+}
+#chatSamples > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#chatSamples > div + div {
+  padding-top: 17px;
+  border-top: 1px solid #ffffff1c;
+}
+#chatSamples span {
+  font-size: 18px;
+  color: #eee9f0;
+}
+#chatSamples strong {
+  text-align: right;
+  font:
+    400 clamp(28px, 3.2vw, 50px)/1 News,
+    serif;
+  color: var(--amber);
+}
+#chatSamples > div:not(:only-child) strong {
+  font-size: clamp(23px, 2.1vw, 34px);
+}
+#chatSamples small {
+  display: block;
+  margin-top: 6px;
+  font:
+    14px/1.4 Plex,
+    monospace;
+  color: #c2bdc9;
+}
+#chatOutput {
+  font:
+    400 clamp(23px, 2.1vw, 32px)/1.32 News,
+    serif;
+  text-wrap: pretty;
+  color: var(--white);
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+}
+.ch-output mark {
+  background: transparent;
+  color: var(--orchid);
+  white-space: nowrap;
+  box-shadow: inset 0 -0.4em #b790ff23;
+}
+[data-take="extra"] .ch-output mark {
+  color: var(--red);
+  box-shadow: inset 0 -0.4em #ff917b22;
+}
+#chatFields {
+  margin-bottom: auto;
+}
+#chatFields:not(:empty) {
+  margin-top: 18px;
+  font:
+    18px/1.4 Plex,
+    monospace;
+}
+#chatFields strong {
+  color: var(--mint);
+}
+#chatSummary {
+  color: #eee7ec;
+  font:
+    450 18px/1.56 DM,
+    sans-serif;
+  max-width: 82ch;
+  text-wrap: pretty;
+}
+#chatHistory .ch-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin: 9px 0 12px;
+}
+#chatHistory .ch-next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  font-weight: 600;
+  color: var(--amber);
+  text-decoration: none;
+}
+#chatHistory .ch-next a:hover,
+#chatHistory .ch-next a:focus-visible {
+  color: var(--white);
+  text-decoration: underline;
+}
+#chatHistory .ev-actions {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#chatHistory .ch-more {
+  margin-top: 8px;
+}
+#chatHistory .ch-more a {
+  display: inline-block;
+  padding-block: 6px 18px;
+  color: var(--orchid);
+}
+#chatHistory .ch-more a:hover {
+  color: var(--amber);
+}
+.ch-record p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .ch-panel {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 18px;
+  }
+  .ch-panel > div {
+    padding: 18px;
+  }
+  .ch-panel .ch-label {
+    margin-bottom: 14px;
+  }
+  .ch-input {
+    border-right: 0;
+    border-bottom: 1px solid #48404d;
+  }
+  #chatSamples strong {
+    font-size: clamp(27px, 6vw, 40px);
+  }
+  #chatSummary {
+    font-size: 16px;
+  }
+}
+@media (max-width: 570px) {
+  #chatHistory .ch-lead {
+    min-height: 3lh;
+  }
+  #chatHistory .ch-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #chatHistory .ch-switch button {
+    padding-inline: 4px;
+    white-space: normal;
+  }
+  .ch-panel .ch-label,
+  .ch-label span {
+    font-size: 12px;
+  }
+  #chatSamples {
+    row-gap: 10px;
+  }
+  #chatSamples > div + div {
+    padding-top: 10px;
+  }
+  #chatSamples span {
+    font-size: 15px;
+  }
+  #chatSamples small {
+    font-size: 12px;
+  }
+  #chatSamples > div {
+    flex-wrap: wrap;
+    column-gap: 4px;
+  }
+  #chatOutput {
+    font-size: 22px;
+  }
+  #chatFields:not(:empty) {
+    font-size: 15px;
+  }
+  #chatSamples strong {
+    font-size: clamp(21px, 6.4vw, 30px);
+  }
+  #chatSamples > div:not(:only-child) strong {
+    font-size: clamp(20px, 5.9vw, 26px);
+  }
+}
+@media (max-width: 375px) {
+  #chatHistory.ev-section {
+    padding-top: 22px;
+  }
+  #chatHistory .eyebrow {
+    margin-bottom: 10px;
+  }
+  #chatHistory #chatQuestion {
+    font-size: max(25px, 8vw);
+  }
+  #chatHistory .ch-lead {
+    margin: 9px 0 12px;
+  }
+  .ch-panel {
+    margin-block: 12px;
+  }
+  .ch-panel > div {
+    padding: 14px;
+  }
+  #chatOutput {
+    font-size: 20px;
+  }
+}
+@media (forced-colors: active) {
+  .ch-panel,
+  .ch-input {
+    border-color: CanvasText;
+  }
+  #chatOutput mark {
+    text-decoration: underline;
+  }
+  .ch-switch button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

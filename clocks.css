@@ -1,0 +1,249 @@
+/* Three measurements of one set of runs. The two paths use the toolset
+   symbols and colours from the paired experiment. */
+.ev-clock-test {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
+  grid-template-rows: auto 1fr;
+  gap: 4px var(--gutter);
+}
+.ct-intro .switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+  max-width: 390px;
+}
+.ct-intro .switch button {
+  padding: 8px 4px;
+}
+.ct-intro small {
+  display: block;
+  color: #bdb7cb;
+  font:
+    400 13px/1.3 DM,
+    sans-serif;
+  margin-top: 2px;
+}
+.ct-intro [aria-pressed="true"] small {
+  color: var(--amber);
+}
+.ct-reading a:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+#clockStory strong {
+  white-space: nowrap;
+}
+#clockEffect {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 20px var(--inset);
+}
+#clockEffect .ev-key {
+  justify-content: center;
+}
+.ct-axis {
+  position: relative;
+  height: clamp(156px, 12.6vw, 188px);
+  margin: 33px 0 25px 33px;
+}
+.ct-axis i,
+.ct-axis svg {
+  position: absolute;
+  width: 100%;
+  left: 0;
+}
+.ct-axis i {
+  border-bottom: 1px solid #393644;
+}
+.ct-axis i::before {
+  content: attr(data-tick);
+  position: absolute;
+  right: calc(100% + 9px);
+  color: #b8b2c5;
+  font:
+    12px/1 Plex,
+    monospace;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.ct-axis svg {
+  height: 100%;
+  fill: none;
+  stroke-width: 2.2;
+  stroke: var(--orchid);
+}
+.ct-axis path + path {
+  stroke: var(--amber);
+}
+.ct-mark {
+  position: absolute;
+  color: var(--orchid);
+}
+.ct-proof {
+  color: var(--amber);
+}
+.ct-mark::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  outline: 2px solid var(--bg);
+  background: currentColor;
+}
+.ct-proof::before {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.ct-mark b {
+  white-space: nowrap;
+  position: absolute;
+  bottom: 14px;
+  translate: -50% 0;
+  font:
+    14px/1.25 Plex,
+    monospace;
+  padding-inline: 2px;
+  background: var(--bg);
+}
+.ct-plain.ct-tie::before {
+  width: 18px;
+  height: 18px;
+}
+.ct-plain.ct-tie b {
+  color: var(--white);
+  bottom: 14px;
+}
+.ct-proof.ct-tie b {
+  display: none;
+}
+.ct-below b {
+  bottom: auto;
+  top: 12px;
+}
+.ct-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  margin-left: 33px;
+}
+.ct-values > div + div {
+  border-left: 1px solid #3f394b;
+}
+.ct-values span {
+  font:
+    520 15px/1.35 DM,
+    sans-serif;
+  color: #ded9ec;
+}
+.ct-values strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--mint);
+  font:
+    420 clamp(29px, 2.7vw, 42px)/1.05 News,
+    serif;
+  letter-spacing: -0.045em;
+}
+.ct-values .ct-longer strong {
+  color: var(--red);
+}
+.ct-values .ct-tie strong {
+  color: var(--white);
+}
+.ct-values small {
+  font:
+    13px/1.35 Plex,
+    monospace;
+  color: #c8c2d6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct-mark {
+    transition: bottom 0.32s ease;
+  }
+  .ct-axis path {
+    transition: d 0.32s ease;
+  }
+}
+@media (max-width: 1050px) {
+  .ct-values span {
+    font-size: 14px;
+  }
+  .ct-values small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .ev-clock-test {
+    display: block;
+  }
+  #clockEffect {
+    margin-top: 16px;
+  }
+  .ct-intro .switch {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 540px) {
+  #clockEffect {
+    padding: 16px 10px 13px;
+  }
+  .ct-axis {
+    height: 140px;
+    margin: 33px 0 25px 26px;
+  }
+  .ct-axis i::before {
+    right: calc(100% + 5px);
+    font-size: 11px;
+  }
+  .ct-mark b {
+    font-size: 12px;
+  }
+  .ct-mark:not(.ct-below) b {
+    bottom: 16px;
+  }
+  .ct-below b {
+    top: 15px;
+  }
+  .ct-values {
+    margin-left: 26px;
+  }
+  .ct-values span {
+    font-size: 13px;
+  }
+  .ct-values strong {
+    font-size: clamp(19px, 5.95vw, 28px);
+  }
+  .ct-values small {
+    font-size: 11px;
+    letter-spacing: -0.045em;
+  }
+}
+@media (max-width: 380px) {
+  .ct-values span {
+    font-size: 12px;
+  }
+  .ct-intro .switch button {
+    font-size: 13px;
+  }
+  .ct-intro .switch small {
+    font-size: 12px;
+  }
+  .ct-reading .ev-actions {
+    gap: 5px 12px;
+  }
+}
+@media (forced-colors: active) {
+  .ct-intro [aria-pressed="true"] {
+    text-decoration: underline;
+  }
+  #clockEffect {
+    forced-color-adjust: none;
+    background: var(--bg);
+  }
+}

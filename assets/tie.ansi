@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "statusText": "",
+  "body": [
+    {
+      "conversationId": "513c7229b9664b77bc01df13697f1be7",
+      "timeSpan": 1000,
+      "generationDuration": 3107.326746,
+      "lastOutput": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"name\":\"contact_sheet\",\"id\":\"call_199b51e9d37347f3be34fc63c8460ba6\",\"arguments\":{\"cue\":\"all\"}}]}]",
+      "totalTokens": 2207,
+      "traceIds": [
+        "d4e81937cd20417ca36fdc112b80f666"
+      ]
+    }
+  ]
+}

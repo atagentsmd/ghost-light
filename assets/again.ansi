@@ -1,0 +1,33 @@
+Span 9915f5a54616064e
+━━━━━━━━━━━━━━━━━━━━━
+
+╭──────────────────────────────┬─────────────────────────────────────────────────────────────────────────────╮
+│ Span ID                      │ 9915f5a54616064e                                                            │
+│ Trace ID                     │ 858fbadefca54211a8b7e3226279c8ac                                            │
+│ Parent                       │ bd8cfddd1c41a532                                                            │
+│ Op                           │ gen_ai.execute_tool                                                         │
+│ Description                  │ execute_tool rehearse                                                       │
+│ Duration                     │ 0ms                                                                         │
+│ Project                      │ sentry-challenge                                                            │
+│ Started                      │ 2026-12-26 20:04:55                                                         │
+│ Children                     │ 0                                                                           │
+│ gen_ai.tool.call.result.size │ 427                                                                         │
+│ gen_ai.agent.name            │ Ghost Light                                                                 │
+│ gen_ai.conversation.id       │ 289730fac0e54a9a990102f8b7d8e155                                            │
+│ gen_ai.operation.name        │ execute_tool                                                                │
+│ gen_ai.operation.type        │ tool                                                                        │
+│ gen_ai.tool.call.arguments   │ {"cue":"all","lo":1400,"hi":2500,"frames":12}                               │
+│ gen_ai.tool.call.id          │ call_51a2b68aaf85460888a4a03ffb4946e7                                       │
+│ gen_ai.tool.call.result      │ {"ms":[1400,1500,1600,1700,1800,1900,2000,2100,2200,2300,2400,2500],"cleara │
+│                              │ nce_mm":{"A":[258.1097,349.4249,361.9848,433.5482,546.9957,354.1702,170.881 │
+│                              │ 4,34.3925,-67.6374,-120.3983,-113.0818,-47.3499],"B":[177.3726,246.9772,263 │
+│                              │ .3507,356.2376,507.2005,696.7055,610.3525,499.1559,418.9179,376.9926,378.12 │
+│                              │ 43,422.1751],"C":[826.8327,925.1844,935.3336,997.5202,848.6125,646.7701,451 │
+│                              │ .5892,296.8237,176.5501,113.7202,127.7367,213.675]}}                        │
+│ gen_ai.tool.name             │ rehearse                                                                    │
+│ lab.case                     │ G012                                                                        │
+│ ...                          │ 10 more (use --json)                                                        │
+╰──────────────────────────────┴─────────────────────────────────────────────────────────────────────────────╯─── Ancestors ───
+
+gen_ai.invoke_agent — invoke_agent Ghost Light (bd8cfddd1c41a532)
+

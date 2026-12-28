@@ -1,0 +1,288 @@
+[
+  {
+    "id": 1,
+    "label": "Dashboard overview",
+    "filename": "01-dashboard.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 125,
+    "sourceRect": [
+      158,
+      331,
+      2372,
+      1136
+    ],
+    "destinationRect": [
+      70,
+      73,
+      1780,
+      852
+    ],
+    "sha256": "bea654b7c151d494a31d930e8ee55377850c91e5f69e514ad5d160212e2f81c0",
+    "cropSHA256": "f367d3b1dd77d8595a0f06f107c05f8d62984d2c7832409bc07f605b83d8c76a"
+  },
+  {
+    "id": 2,
+    "label": "Conversation and answer",
+    "filename": "02-conversation.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 150,
+    "sourceRect": [
+      210,
+      623,
+      2280,
+      644
+    ],
+    "destinationRect": [
+      70,
+      248,
+      1780,
+      503
+    ],
+    "sha256": "fa99944bb930006f70747c5b3ae736a41b42eb46e487e83b00822a7d6e9c375c",
+    "cropSHA256": "e7aaacabf1d11c172b14fb020e590d442e739bfc85d29eb37b09a1e8a2dbb09a"
+  },
+  {
+    "id": 3,
+    "label": "Tool input",
+    "filename": "03-rehearse-input.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 150,
+    "sourceRect": [
+      1660,
+      886,
+      835,
+      438
+    ],
+    "destinationRect": [
+      543,
+      280,
+      835,
+      438
+    ],
+    "sha256": "0ce913ef0dfe4164b87e8f80e95269ab0e0b7e298399b427926d7820979de51d",
+    "cropSHA256": "7a702994e401429b82e00737cb0f21e53a05865ca4b2b8b442a536c3ff61f839"
+  },
+  {
+    "id": 4,
+    "label": "Tool output",
+    "filename": "04-rehearse-output.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 150,
+    "sourceRect": [
+      1660,
+      530,
+      835,
+      438
+    ],
+    "destinationRect": [
+      543,
+      280,
+      835,
+      438
+    ],
+    "sha256": "6bc53f6bddab2df6db77150432c8ae8048fcc5ea09c58c02a613f632fa45116d",
+    "cropSHA256": "78a42e9523a38e7e1e3f2b538c89e383ab7a6888747f9b6b9662ff30a0287c07"
+  },
+  {
+    "id": 5,
+    "label": "Root trace",
+    "filename": "05-trace-root.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 125,
+    "sourceRect": [
+      156,
+      398,
+      2370,
+      704
+    ],
+    "destinationRect": [
+      70,
+      235,
+      1780,
+      529
+    ],
+    "sha256": "85074d2ae7312cb297f259d10280c90074c5ff705c6252f433eb7517f125b2e7",
+    "cropSHA256": "9335bdbd03ee7dc5513896aa58e6e47d85323c9f52670e77aebcf44a8b8e4480"
+  },
+  {
+    "id": 6,
+    "label": "Trace waterfall",
+    "filename": "06-waterfall.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 150,
+    "sourceRect": [
+      180,
+      480,
+      2370,
+      533
+    ],
+    "destinationRect": [
+      70,
+      299,
+      1780,
+      400
+    ],
+    "sha256": "4cb655310000436f04b41b5894eebf8f8e59f5f2fb9738199af9df8dbbee2864",
+    "cropSHA256": "400c00c6201c57778eba1e3ebbcf2ef04d1eb64b2f6aa9e2148055651401ac3d"
+  },
+  {
+    "id": 7,
+    "label": "Selected span",
+    "filename": "07-trace-rehearse.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 125,
+    "sourceRect": [
+      155,
+      393,
+      2394,
+      835
+    ],
+    "destinationRect": [
+      70,
+      189,
+      1780,
+      621
+    ],
+    "sha256": "5127ecef6553767413941097df94af79481cd2e77ffb6a090ccb195ff1602dd0",
+    "cropSHA256": "d73a24dba4e8338e7b483e3ee007804843ba3315559fe7c2c470bc9799707ab4"
+  },
+  {
+    "id": 8,
+    "label": "Waterfall close-up",
+    "filename": "08-waterfall-large.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 175,
+    "sourceRect": [
+      20,
+      690,
+      2512,
+      610
+    ],
+    "destinationRect": [
+      70,
+      283,
+      1780,
+      432
+    ],
+    "sha256": "87875f651f6733e7ddc739f245f3da707ac3eb8cfff0100484e2032a4ca5cad1",
+    "cropSHA256": "cf6838214db802ca94003327b1971dfd3dc217ff346993a660f32f1d38433692"
+  },
+  {
+    "id": 9,
+    "label": "Claim of 247 mm",
+    "filename": "09-claim-large.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 200,
+    "sourceRect": [
+      90,
+      1061,
+      1920,
+      422
+    ],
+    "destinationRect": [
+      70,
+      304,
+      1780,
+      391
+    ],
+    "sha256": "cd66454b6f4316ddce6475c5cb6c53d0afde2b9ab91ead7abfb1c8ae4fe47cea",
+    "cropSHA256": "53107072862aeeda016dddec2d4b9a4a0b2f67eef1f700669f51e86ad32a72d7"
+  },
+  {
+    "id": 10,
+    "label": "Agent and last call",
+    "filename": "10-dashboard-times.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 175,
+    "sourceRect": [
+      20,
+      602,
+      1670,
+      372
+    ],
+    "destinationRect": [
+      125,
+      313,
+      1670,
+      372
+    ],
+    "sha256": "71095ef46408c37b9f3adcc9ccf473a554e711e01f6e226c80e9e3e72b5985fb",
+    "cropSHA256": "f7377220f9516d8ee2ac45412c6f6f9d13f0d15f136b936782e6bd9dd2dd50c0"
+  },
+  {
+    "id": 11,
+    "label": "Paired experiment",
+    "filename": "11-dashboard-comparison.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 150,
+    "sourceRect": [
+      184,
+      401,
+      2325,
+      1090
+    ],
+    "destinationRect": [
+      70,
+      82,
+      1780,
+      834
+    ],
+    "sha256": "cd38efb4bf0ea52b6ea831f14969db167cccfba47269b587e57fa837a0b195fe",
+    "cropSHA256": "ab84bf6292136c6e686c1832fe5c1f8fb9e76062c461a173b35055fcd3442565"
+  },
+  {
+    "id": 12,
+    "label": "11 samples starting at 1,500 ms",
+    "filename": "12-input-detail.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 200,
+    "sourceRect": [
+      1359,
+      1041,
+      1068,
+      348
+    ],
+    "destinationRect": [
+      426,
+      325,
+      1068,
+      348
+    ],
+    "sha256": "9abc4f57b6993bd69d8afd2dd7199092cdbdd048461054a0070bfa639c807e62",
+    "cropSHA256": "1020804153ce408e7df39d40ddbcc61bba0509c38dd72a83916200a1df5b7e80"
+  },
+  {
+    "id": 13,
+    "label": "First B sample of 246.9772 mm",
+    "filename": "13-output-detail.png",
+    "width": 2561,
+    "height": 1514,
+    "browserZoomPercent": 200,
+    "sourceRect": [
+      1359,
+      978,
+      1068,
+      278
+    ],
+    "destinationRect": [
+      426,
+      360,
+      1068,
+      278
+    ],
+    "sha256": "6b72f93b4483482ba12ef58b403efc2981d71966d7eb56e5dd6887e76d2dfa73",
+    "cropSHA256": "aaad83878c96fdf97bf3129ff331b39522ffc8b87c403c8ea6a8a86d6b8c9c4b"
+  }
+]

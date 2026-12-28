@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "statusText": "",
+  "body": [
+    {
+      "conversationId": "b85492ee0a9846308a311592734d6b2f",
+      "timeSpan": 2000,
+      "generationDuration": 8098.565101,
+      "lastOutput": "{\"choice\":\"B\",\"why\":\"B (640 mm radius) is the widest safe cue. It maintains positive clearance throughout 0–4000 ms, with a minimum of approximately 247 mm near 1500 ms. Wider cue A exposes a hidden actor by 120.4 mm at 2300 ms.\"}",
+      "totalTokens": 1850,
+      "traceIds": [
+        "c6d308512f3b40feaadb9ff1769558bd"
+      ]
+    }
+  ]
+}
