@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:01.890
+Designer — Stand by, follow spot.
+
+00:00:02.320 --> 00:00:03.120
+Designer — Go.
+
+00:00:03.340 --> 00:00:05.120
+Engineer — See those two in the dark?
+
+00:00:05.350 --> 00:00:07.340
+Designer — I’m hoping nobody else does.
+
+00:00:07.820 --> 00:00:08.960
+Designer — They’re the ending.
+
+00:00:09.350 --> 00:00:12.650
+Engineer — That’s the job I gave my agent in Ghost Light.
+
+00:00:12.970 --> 00:00:15.680
+Engineer — Pick the widest beam that misses them both.
+
+00:00:15.960 --> 00:00:17.600
+Engineer — Astra chose B.
+
+00:00:17.880 --> 00:00:20.610
+Engineer — Then it told me how close it came.
+
+00:00:20.930 --> 00:00:23.430
+Designer — Two hundred and forty-seven millimeters.
+
+00:00:23.650 --> 00:00:24.810
+Designer — How’d it get that?
+
+00:00:24.990 --> 00:00:27.480
+Engineer — I opened the conversation in Sentry.
+
+00:00:27.680 --> 00:00:30.840
+Engineer — Followed the trace into the tool Astra called.
+
+00:00:30.950 --> 00:00:31.690
+Designer — Rehearse.
+
+00:00:31.860 --> 00:00:34.580
+Engineer — Eleven frames. Look at the first one.
+
+00:00:34.800 --> 00:00:36.470
+Designer — There’s your two forty-seven.
+
+00:00:36.810 --> 00:00:39.560
+Engineer — Now rewind a hundred and twelve milliseconds.
+
+00:00:40.310 --> 00:00:42.800
+Designer — Oh. A hundred and seventy-seven.
+
+00:00:42.880 --> 00:00:44.540
+Engineer — That’s the closest pass.
+
+00:00:44.540 --> 00:00:46.730
+Engineer — Before the preview even started.
+
+00:00:47.020 --> 00:00:50.410
+Designer — So if I ask for two hundred millimeters to spare?
+
+00:00:50.620 --> 00:00:53.050
+Engineer — We’d be twenty-three short.
+
+00:00:53.120 --> 00:00:54.950
+Designer — Did it know that rule?
+
+00:00:55.030 --> 00:00:58.210
+Engineer — Only later. And both models held the cue.
+
+00:00:58.390 --> 00:00:59.670
+Engineer — Twelve out of twelve.
+
+00:01:00.010 --> 00:01:02.120
+Designer — Then start the preview earlier.
+
+00:01:02.230 --> 00:01:05.390
+Engineer — That’s what I thought. Until I saw this repeat.
+
+00:01:05.600 --> 00:01:08.810
+Engineer — Same eleven frames. One extra, right here.
+
+00:01:09.040 --> 00:01:10.930
+Designer — There’s our one seventy-seven.
+
+00:01:11.100 --> 00:01:12.160
+Engineer — And the answer?
+
+00:01:12.480 --> 00:01:14.190
+Designer — Two forty-six?
+
+00:01:14.690 --> 00:01:17.070
+Engineer — Asking for precision worked here.
+
+00:01:17.200 --> 00:01:19.400
+Engineer — I also built a contact sheet.
+
+00:01:19.520 --> 00:01:22.990
+Engineer — It finds the tightest spot in each half second.
+
+00:01:23.100 --> 00:01:24.090
+Designer — Better calls?
+
+00:01:24.330 --> 00:01:26.050
+Engineer — On sixty-four new scenes,
+
+00:01:26.050 --> 00:01:28.860
+Engineer — Astra got every cue right either way.
+
+00:01:29.070 --> 00:01:30.000
+Engineer — But look.
+
+00:01:30.000 --> 00:01:32.690
+Engineer — Fifty-five percent fewer tokens on average.
+
+00:01:32.820 --> 00:01:34.080
+Designer — And the wait went from
+
+00:01:34.080 --> 00:01:35.910
+Designer — nearly eight seconds to four.
+
+00:01:36.240 --> 00:01:37.510
+Engineer — Watch this scene.
+
+00:01:37.510 --> 00:01:40.120
+Engineer — Sol, the other model, skipped the preview.
+
+00:01:40.580 --> 00:01:41.930
+Designer — Oh, there she is.
+
+00:01:42.130 --> 00:01:44.190
+Engineer — A quarter second in the light.
+
+00:01:44.260 --> 00:01:46.680
+Engineer — With the sheet, Sol called hold.
+
+00:01:46.930 --> 00:01:49.320
+Designer — Wait. Back on that first trace.
+
+00:01:49.450 --> 00:01:52.270
+Designer — How does a five-and-a-half-second call
+
+00:01:52.270 --> 00:01:54.960
+Designer — fit inside a two-second conversation?
+
+00:01:55.520 --> 00:01:57.350
+Engineer — I read that wrong too.
+
+00:01:57.500 --> 00:01:59.890
+Engineer — Watch the starts. Ten to twelve.
+
+00:02:00.000 --> 00:02:02.840
+Engineer — The list counts whole seconds between starts.
+
+00:02:03.030 --> 00:02:05.380
+Designer — That last call’s barely started!
+
+00:02:05.550 --> 00:02:07.400
+Engineer — Exactly. Follow the root.
+
+00:02:07.400 --> 00:02:08.950
+Engineer — Just over eight seconds.
+
+00:02:08.990 --> 00:02:10.460
+Engineer — That pattern held across
+
+00:02:10.460 --> 00:02:13.020
+Engineer — seven hundred sixty-two runs.
+
+00:02:13.060 --> 00:02:14.910
+Engineer — Six times, the last two chats
+
+00:02:14.910 --> 00:02:16.400
+Engineer — started in the same second.
+
+00:02:16.510 --> 00:02:19.130
+Engineer — Three summaries ended on a tool request.
+
+00:02:19.240 --> 00:02:20.740
+Designer — Instead of the answer.
+
+00:02:20.980 --> 00:02:24.160
+Engineer — Now I check the final chat, and the clock.
+
+00:02:24.490 --> 00:02:27.270
+Designer — Back to my two hundred. Do we go?
+
+00:02:28.090 --> 00:02:29.300
+Engineer — Hold.

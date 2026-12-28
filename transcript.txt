@@ -1,0 +1,121 @@
+Ghost Light
+
+The lighting designer calls the cues over a headset. The engineer built the agent. Both voices, music and effects are original synthetic recordings made with Sound. The rehearsal uses archived positions. The dialogue dramatizes the investigation.
+
+00:00  In the dark
+
+On screen — A switch clicks. Strings rise. A soloist opens her eyes as the light comes on. Two other dancers approach from the wings.
+
+Designer — Stand by, follow spot. Go.
+
+Engineer — See those two in the dark?
+
+Designer — I’m hoping nobody else does. They’re the ending.
+
+00:09  Ghost Light
+
+On screen — G012 is a four-second simulation. Each beam takes a different path. The soloist gets the light. Both other dancers’ floor points have to stay outside it. Touching the edge is allowed. B is the widest beam that passes.
+
+Engineer — That’s the job I gave my agent in Ghost Light. Pick the widest beam that misses them both. Astra chose B. Then it told me how close it came.
+
+Designer — Two hundred and forty-seven millimeters. How’d it get that?
+
+00:25  Sentry trace
+
+On screen — In Sentry, conversation b85492ee leads to trace c6d30851 and tool span a535a6d99bf0a052. The tool sampled 1,500 to 2,500 ms. B starts at 246.9772 mm.
+
+Engineer — I opened the conversation in Sentry. Followed the trace into the tool Astra called.
+
+Designer — Rehearse.
+
+Engineer — Eleven frames. Look at the first one.
+
+Designer — There’s your two forty-seven.
+
+00:37  Rewind
+
+On screen — The overhead replay measures the gap from the nearer point to the rim. The calculated minimum is 176.59 mm at 1,388.46 ms. It comes 111.54 ms before the first sample.
+
+Engineer — Now rewind a hundred and twelve milliseconds.
+
+Designer — Oh. A hundred and seventy-seven.
+
+Engineer — That’s the closest pass. Before the preview even started.
+
+00:47  200 mm
+
+On screen — A new dashed ring adds a margin. B falls 23.41 mm short. In 24 separate trials, all 12 with a zero margin chose B. All 12 with 200 mm held the cue.
+
+Designer — So if I ask for two hundred millimeters to spare?
+
+Engineer — We’d be twenty-three short.
+
+Designer — Did it know that rule?
+
+Engineer — Only later. And both models held the cue. Twelve out of twelve.
+
+01:00  One more frame
+
+On screen — The original and Repeat #5 share eleven frames and 33 readings. The extra B sample at 1,400 ms reads 177.3726 mm. The same recorded chat’s answer still says about 246 mm near 1,604 ms.
+
+Designer — Then start the preview earlier.
+
+Engineer — That’s what I thought. Until I saw this repeat. Same eleven frames. One extra, right here.
+
+Designer — There’s our one seventy-seven.
+
+Engineer — And the answer?
+
+Designer — Two forty-six?
+
+01:15  Contact sheet
+
+On screen — Astra took two closer looks at B in Numeric Repeat #6. The new fields show 176.59 mm at 1,388.46 ms. The contact sheet samples in 5 ms steps, then 1 ms steps around each low point. It returns the lowest sample it finds in each half second.
+
+Engineer — Asking for precision worked here. I also built a contact sheet. It finds the tightest spot in each half second.
+
+01:23  64 scenes
+
+On screen — Both versions used the same numeric brief. Astra got 128 of 128 cues right in each version, including 32 HOLDs. Mean tokens fell in all 64 scenes, from 3,073 to 1,391 overall. The 54.7% reduction has a 95% interval of 52.0–57.4%. Shorter inputs accounted for 96.2% of the tokens saved. Mean root time fell from 7.77 s to 4.10 s.
+
+Designer — Better calls?
+
+Engineer — On sixty-four new scenes, Astra got every cue right either way. But look. Fifty-five percent fewer tokens on average.
+
+Designer — And the wait went from nearly eight seconds to four.
+
+01:36  Sol’s missed cue
+
+On screen — In G113, Sol claimed 72 mm at 3,251 ms. H2 really was 71.67 mm clear at that instant. Earlier, H1’s floor mark spent 251.47 ms in beam B. In slow motion, a diamond turns red inside B. The line fills from entry to exit. The label beside the diamond shows the current gap. The total stays visible after H1 leaves. With the sheet, Sol called HOLD and wrote “B reaches −89 mm at 862 ms”.
+
+Engineer — Watch this scene. Sol, the other model, skipped the preview.
+
+Designer — Oh, there she is.
+
+Engineer — A quarter second in the light. With the sheet, Sol called hold.
+
+01:47  Two clocks
+
+On screen — The G012 waterfall returns. Its final chat took 5.52 s, yet the Conversations list says 2 s. A bracket measures the span between the first and last whole-second starts. The root continues to 8.10 s. The start calculation matched all 762 original sessions.
+
+Designer — Wait. Back on that first trace. How does a five-and-a-half-second call fit inside a two-second conversation?
+
+Engineer — I read that wrong too. Watch the starts. Ten to twelve. The list counts whole seconds between starts.
+
+Designer — That last call’s barely started!
+
+Engineer — Exactly. Follow the root. Just over eight seconds. That pattern held across seven hundred sixty-two runs.
+
+02:13  The missing answer
+
+On screen — In three of the six ties, lastOutput in the list returned an earlier tool request. On G110 the final chat and the root both chose A. Back on G012, the best minimum is B’s 176.59 mm against a 200 mm requirement. The lamp goes out on the last word.
+
+Engineer — Six times, the last two chats started in the same second. Three summaries ended on a tool request.
+
+Designer — Instead of the answer.
+
+Engineer — Now I check the final chat, and the clock.
+
+Designer — Back to my two hundred. Do we go?
+
+Engineer — Hold.
