@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100f16" />
+    <title>Ghost Light — The missing 112 ms</title>
+    <meta
+      name="description"
+      content="A lighting agent chose the right cue and reported the wrong clearance. Rewind its four-second rehearsal and inspect the Sentry evidence."
+    />
+    <link rel="canonical" href="https://atagentsmd.github.io/ghost-light/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ghost Light — The missing 112 ms" />
+    <meta property="og:description" content="A lighting agent got the cue right. Can you trust its measurements? Rewind the rehearsal and follow the Sentry trace." />
+    <meta property="og:url" content="https://atagentsmd.github.io/ghost-light/" />
+    <meta property="og:image" content="https://atagentsmd.github.io/ghost-light/assets/cover.png" />
+    <meta property="og:image:width" content="2000" />
+    <meta property="og:image:height" content="840" />
+    <meta property="og:image:alt" content="Ghost Light. A soloist is lit in gold, with two dancers in shadow. The missing 112 ms." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="evidence.css" />
+    <link rel="stylesheet" href="clocks.css" />
+    <link rel="stylesheet" href="chats.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+    <header>
+      <div class="shell row top">
+        <a href="#replay" class="brand"
+          ><img src="assets/mark.svg" alt="" width="36" height="36" />Ghost
+          Light</a
+        >
+        <nav aria-label="Investigation">
+          <a href="#replay">Replay</a><a href="#results">Experiment</a
+          ><a href="#evidence">Sentry evidence</a>
+        </nav>
+        <button class="record" id="film" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <circle cx="9" cy="9" r="8" stroke="currentColor" fill="none" />
+            <path d="M7.2 5.5 12.7 9 7.2 12.5Z" fill="currentColor" /></svg
+          ><span id="filmAction">Watch demo</span
+          ><time id="filmTime" datetime="PT150S">2:30</time>
+        </button>
+      </div>
+    </header>
+    <main tabindex="-1" id="main" class="shell">
+      <noscript
+        >This replay requires JavaScript.
+        <a href="Ghost-Light.mp4">Watch the captioned demo</a> or
+        <a href="transcript.txt">read the transcript</a>.</noscript
+      >
+      <p id="opening" role="status"></p>
+      <section id="replay" hidden>
+        <div class="theater">
+          <section class="stage card" aria-label="Virtual rehearsal">
+            <div class="playbill">
+              <div class="eyebrow sceneTitle">
+                <span></span>
+                <label for="sceneChoice">Rehearsal</label>
+                <div class="sceneMenu">
+                  <select id="sceneChoice" aria-label="Lighting rehearsal">
+                    <option value="G012">G012 · Missing frames</option>
+                    <option value="G113">G113 · Exposure</option>
+                  </select>
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2 4 6 8 10 4" />
+                  </svg>
+                </div>
+              </div>
+              <div class="intro">
+                <h1 id="title">The missing <em>112 ms</em></h1>
+                <p id="lede" class="lead">
+                  Astra says beam B missed the nearest dancer’s mark by 247&nbsp;mm.
+                  Did it?
+                </p>
+              </div>
+              <div class="visual">
+                <div class="projection">
+                  <canvas
+                    id="stage"
+                    width="1800"
+                    height="840"
+                    role="img"
+                    aria-label="Three dancers cross a miniature stage. The plan view shows the points used to measure clearance."
+                  ></canvas>
+                  <svg id="marker" aria-hidden="true"></svg>
+                </div>
+                <div class="canvasHeader">
+                  <button type="button" id="view" title="Measure from above">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path class="plan" d="M3 3H17V17H3ZM3 8H17M8 3V17" />
+                      <path
+                        class="cube"
+                        d="M2.8 6 10 2 17.2 6V14L10 18 2.8 14ZM3 6 10 10 17 6M10 10V18"
+                      />
+                    </svg>
+                    <span id="viewText">Plan view</span>
+                  </button>
+                  <span id="viewHint" role="status" hidden>
+                    Plan view runs faster. Select 3D view to return.
+                  </span>
+                  <button
+                    id="lens"
+                    aria-pressed="false"
+                    aria-controls="brief"
+                    title="Add a 200 mm clearance requirement to the stage"
+                  >
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M2.5 8H13.5M8 2.5V13.5" />
+                    </svg>
+                    <span>Test 200 mm</span>
+                  </button>
+                  <div
+                    id="beams"
+                    class="switch tiny"
+                    role="group"
+                    aria-label="Inspect a beam"
+                  >
+                    <button aria-pressed="false" title="Beam A · 840 mm radius">
+                      A</button
+                    ><button aria-pressed="true" title="Beam B · 640 mm radius">
+                      B</button
+                    ><button
+                      aria-pressed="false"
+                      title="Beam C · 440 mm radius"
+                    >
+                      C
+                    </button>
+                  </div>
+                </div>
+                <div class="stageInfo">
+                  <div>
+                    <span class="mono"
+                      >Beam <b id="cue">B</b> / <span id="radius">640</span> mm
+                      radius</span
+                    >
+                    <div class="legend">
+                      <span>Soloist</span>
+                      <small>Hidden dancers</small>
+                      <span>H1</span><span>H2</span>
+                    </div>
+                  </div>
+                  <div class="meter">
+                    <span class="mono" id="nowLabel">Clearance now</span
+                    ><strong id="gap">246.98 mm</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="row">
+                <div class="controls">
+                  <button class="play" id="play" aria-label="Play rehearsal">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M6 3L17 10L6 17Z" />
+                    </svg>
+                  </button>
+                  <output id="clock" for="seek" aria-live="off"
+                    >1,500 ms</output
+                  >
+                  <span id="position">First sample</span>
+                </div>
+                <button id="jump" class="jump">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11.5 5 2.5 12l9 7ZM21 5l-9 7 9 7Z" />
+                  </svg>
+                  <span id="jumpText">Rewind 112 ms</span>
+                </button>
+              </div>
+              <div class="track">
+                <svg
+                  id="plot"
+                  aria-hidden="true"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 800 76"
+                ></svg>
+                <input
+                  id="seek"
+                  type="range"
+                  aria-label="Rehearsal position in milliseconds"
+                  aria-describedby="seekHelp"
+                  min="0"
+                  max="4000"
+                  value="1500"
+                  step="0.01"
+                />
+                <span id="seekHelp" class="sr"
+                  >Drag to scrub. Use the arrow keys for 1 ms steps, or hold
+                  Shift for 100 ms. Home and End go to the boundaries of the
+                  visible interval. The diamond marks the continuous minimum.
+                  Dots mark tool samples. The vertical scale shows the gap from
+                  the beam edge to the nearer hidden dancer’s floor mark in
+                  millimetres. Zero is the edge. Negative means exposed.</span
+                >
+                <div id="hoverPoint" aria-hidden="true" hidden></div>
+                <div class="ticks" aria-hidden="true">
+                  <span>0 s</span><span>1 s</span><span>2 s</span
+                  ><span>3 s</span><span>4 s</span>
+                </div>
+              </div>
+              <div class="row chartkey">
+                <span
+                  ><i></i
+                  ><span
+                    ><span class="fullGap">Continuous </span>gap (mm)</span
+                  ></span
+                >
+                <span id="sampleKey"
+                  ><b></b><span id="sampleCount">11 samples</span></span
+                >
+                <span><u></u>Closest pass</span>
+                <span id="bandKey" hidden
+                  ><span id="bandLabel"></span><span id="bandTime"></span>
+                  <span id="exposedKey" hidden>Exposed below 0</span></span
+                >
+                <button
+                  id="zoom"
+                  aria-label="Zoom in"
+                  aria-pressed="false"
+                  aria-controls="plot seek"
+                  title="Zoom in around the playhead"
+                >
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5.8" />
+                    <path d="M12.3 12.3 18 18M5.3 8H10.7" />
+                    <path class="plus" d="M8 5.3V10.7" />
+                  </svg>
+                  <span>Zoom in</span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <aside class="recording card" aria-label="Decision and trace">
+            <div class="switch runTabs" aria-label="Recorded run" role="group">
+              <button
+                id="original"
+                aria-pressed="true"
+                title="The first recorded decision"
+              >
+                Original</button
+              ><button
+                id="repeat"
+                aria-pressed="false"
+                title="The same brief, with one earlier sample"
+              >
+                Repeat #5</button
+              ><button
+                id="revised"
+                aria-pressed="false"
+                title="The closest sampled frame in each half second"
+              >
+                Contact sheet
+              </button>
+            </div>
+            <div class="row topline">
+              <span class="eyebrow" id="decisionLabel">Agent decision</span
+              ><span id="model" class="model">GPT-6.3 Astra</span>
+            </div>
+            <blockquote id="quote"></blockquote>
+            <div class="comparison">
+              <div>
+                <div id="claimLabel">Reported minimum</div>
+                <strong id="claim"></strong>
+              </div>
+              <div>
+                <div id="truthLabel">Measured minimum</div>
+                <strong id="truth"></strong
+                ><button id="verifyGap" hidden>
+                  Check gap
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M2 8H14M9 3L14 8 9 13" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="row spanHeader">
+              <h2>Sentry trace</h2>
+              <button
+                class="textlink"
+                id="root"
+                aria-haspopup="dialog"
+              ></button>
+            </div>
+            <div id="spans"></div>
+            <div id="summary"></div>
+            <button
+              type="button"
+              class="textlink"
+              id="readFrames"
+              aria-haspopup="dialog"
+            >
+              Inspect the tool output
+            </button>
+            <div class="row usage" id="cost"></div>
+          </aside>
+        </div>
+        <p class="sr" aria-live="polite" aria-atomic="true" id="speak"></p>
+        <div
+          id="brief"
+          class="card"
+          tabindex="-1"
+          role="region"
+          aria-labelledby="briefTitle"
+          hidden
+        >
+          <div>
+            <div class="eyebrow">New brief &nbsp; / &nbsp; G012</div>
+            <h2 id="briefTitle">Leave 200 mm of room.</h2>
+            <p>
+              The dashed ring marks the extra space. The light still misses H1
+              on B. The band marks gaps under 200 mm. Stripes mark exposure.
+            </p>
+          </div>
+          <div
+            id="newChoices"
+            role="group"
+            aria-label="Jump to the minimum of each beam"
+          ></div>
+          <div>
+            <h2>HOLD <span>· 12 of 12</span></h2>
+            <p>
+              Both models held the cue when told up front. Twelve matching runs
+              at 0 mm chose B.
+            </p>
+            <button class="textlink" id="briefSession">
+              Inspect the 200 mm decision
+            </button>
+          </div>
+        </div>
+        <section
+          class="cueProof card"
+          id="cueProof"
+          aria-labelledby="proofTitle"
+          tabindex="-1"
+          hidden
+        >
+          <div>
+            <div class="eyebrow" id="proofKind"></div>
+            <h2 id="proofTitle"></h2>
+            <p id="proofNote"></p>
+            <p class="proofLinks">
+              <button
+                class="textlink"
+                id="proofSource"
+                aria-haspopup="dialog"
+              ></button>
+              <a class="bodylink" id="proofNext"></a>
+            </p>
+          </div>
+          <table>
+            <caption>
+              Choose a gap to see it on stage.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Beam</th>
+                <th id="proofTime0" scope="col"></th>
+                <th id="proofTime1" scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="proofRows"></tbody>
+          </table>
+        </section>
+        <section class="card extraFrame" id="extraFrame" hidden>
+          <div class="eyebrow">G012 &nbsp; / &nbsp; Eleven shared frames</div>
+          <h2>What if the tool had started earlier?</h2>
+          <p>
+            Repeat #5 added one frame at 1,400&nbsp;ms.
+            <span id="pairAgreement"></span>
+            Each column shows the original sample above the repeat.
+            <a class="bodylink" href="#chatHistory"
+              >Compare the input and answer</a
+            >
+            in the same Sentry chat.
+          </p>
+          <div class="row pairHeading">
+            <span>Stage time (ms)</span>
+            <div
+              class="switch"
+              id="pairBeams"
+              role="group"
+              aria-label="Compare beam across traces"
+            >
+              <button>A</button><button>B</button><button>C</button>
+            </div>
+          </div>
+          <div
+            class="strip"
+            id="pair"
+            role="group"
+            aria-label="Compare a stage time"
+          ></div>
+          <output id="pairRead"></output>
+          <div class="sampleList">
+            <button id="seeFirst">Original span</button
+            ><button id="seeSecond">Repeat span</button>
+            <button id="switchPair">See Repeat #5</button>
+          </div>
+        </section>
+        <a class="tease" href="#evidence"
+          ><span>G012 &nbsp; / &nbsp; Sentry Conversations</span
+          ><strong>How does a 5.52 s call fit inside a 2 s conversation?</strong
+          ><b>Run both clocks</b></a
+        >
+        <div class="notes">
+          <article>
+            <h2 id="noteTitle">A number hiding in plain sight</h2>
+            <p id="noteBody"></p>
+            <p>
+              The stage is a simulation. Each actor is a point on the floor. The
+              plan view measures the gap from that point to the beam’s edge.
+              Each beam follows a different path.
+            </p>
+            <p id="sampleHint">
+              Select a sample time in milliseconds to inspect the frame.
+            </p>
+            <div id="samples"></div>
+          </article>
+          <article class="margin">
+            <div class="row">
+              <h2>Would beam B pass?</h2>
+              <output id="bufferValue" for="buffer" aria-live="off"
+                >200 mm</output
+              >
+            </div>
+            <p>
+              Set a minimum gap for B. Compare the reported gap with the
+              measurement. The original brief allowed 0 mm.
+            </p>
+            <input
+              id="buffer"
+              type="range"
+              aria-label="Hypothetical minimum gap"
+              min="0"
+              max="350"
+              value="200"
+            />
+            <div class="bufferScale" aria-hidden="true">
+              <span>0</span><span>350 mm</span>
+            </div>
+            <p id="counter" aria-live="polite"></p>
+            <div id="extra">
+              <p>
+                At 200 mm the original estimate passes by 47 mm. B falls short
+                for <strong>126.87 ms</strong>, from 1,325.03 to 1,451.90 ms.
+                The largest shortfall is <strong>23.41 mm</strong>. All eleven
+                original samples miss it.
+              </p>
+              <div class="briefActions">
+                <button class="textlink" id="try200">
+                  See the new brief on stage
+                </button>
+                <a class="bodylink" href="assets/margin.json" download>24 runs</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <details class="method">
+          <summary>How the stage and the reference measurement work</summary>
+          <p>
+            This is a simulation. The principal moves 8 m in 4 seconds. The
+            console keeps the beam at the principal’s horizontal position while
+            its vertical offset changes. Each hidden actor travels linearly
+            between positions every 500 ms. Actor coordinates refer to points.
+            The center of each marker locates the point. The costume has no
+            physical radius.
+          </p>
+          <p>
+            At each instant the gap is the distance to the closer hidden actor
+            minus the radius. Below zero, the actor is exposed. For each segment
+            the relative position is a straight line. Project its closest point
+            to the origin, clamp to the segment ends and compare both actors
+            over all eight segments. This continuous calculation is independent
+            of the preview tool. A, B and C have radii of 840, 640 and 440 mm.
+            The agent must pick the widest feasible beam, or put the cue on
+            hold.
+          </p>
+          <p>
+            The contact sheet searches each half second in 5 ms steps and then
+            refines the nearest neighborhood at 1 ms resolution. That transfers
+            work into the tool. A deterministic solver could choose the cue for
+            this simplified stage. The experiment tests what a tool-using
+            assistant can substantiate when explaining a cue to a designer. The
+            simulation makes no real-world safety claims. The recording uses two
+            synthetic voices over app playback, explanatory graphics and genuine
+            Sentry captures.
+            <a href="assets/ghost-light-source.zip" download class="bodylink"
+              >Download the Python agent and setup instructions</a
+            >.
+          </p>
+        </details>
+      </section>
+      <section id="results" hidden>
+        <div class="intro">
+          <div class="eyebrow">
+            <span></span> Matched trials &nbsp; / &nbsp;
+            <b id="sceneCount">64 new scenes</b>
+          </div>
+          <h1>What actually <em>improved?</em></h1>
+          <p class="lead" id="studyLead">
+            Astra chose the right cue in all 256 runs. How much work did the
+            contact sheet save?
+          </p>
+        </div>
+        <div id="study"></div>
+      </section>
+      <section id="evidence" hidden>
+        <div class="intro">
+          <div class="eyebrow">
+            <span></span> Agent tracing &nbsp; / &nbsp; Archive
+          </div>
+          <h1>Read the <em>trace.</em></h1>
+          <p class="lead">
+            Sentry’s Conversations list shows 2 seconds. How could the last
+            model call alone take 5.52 seconds?
+          </p>
+        </div>
+        <div id="proofs"></div>
+      </section>
+    </main>
+    <footer class="shell row">
+      <span>Ghost Light &nbsp;·&nbsp; A virtual lighting study</span
+      ><span
+        ><a href="assets/ghost-light-source.zip" download>Agent source</a>
+        &nbsp; · &nbsp; Recorded with Sentry Agent Tracing</span
+      >
+    </footer>
+    <dialog id="drawer" aria-labelledby="drawerTitle">
+      <div class="row">
+        <h2 id="drawerTitle"></h2>
+        <button id="close" class="close" aria-label="Close details">×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <script src="scene.js"></script>
+    <script src="stage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
